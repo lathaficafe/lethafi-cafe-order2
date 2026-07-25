@@ -1,0 +1,27 @@
+# Task Tracker: Lethafi Cafe Premium Web App
+
+- [x] Initialize Next.js 15 App
+- [x] Install dependencies (framer-motion, lucide-react, canvas-confetti, etc.)
+- [x] Configure `tailwind.config.ts` and `src/app/globals.css` with dark theme, border-radii, shadows, and transitions
+- [x] Create core types (`Product.ts`, `Category.ts`, `Addon.ts`, `CartItem.ts`, `Order.ts`)
+- [x] Create detailed menu data (`src/data/menuData.ts`) with consistent styled image URLs
+- [x] Create `CartContext.tsx` with local storage and pricing logic
+- [x] Implement layout components:
+  - [x] `Navbar.tsx` (sticky glassmorphism, logo, cart indicator)
+  - [x] `Footer.tsx` (hours, contact, WhatsApp/Instagram links)
+- [x] Implement Hero section:
+  - [x] `Hero.tsx` (cafe interior styling, ratings badge, Start Ordering action)
+- [x] Implement menu & search components:
+  - [x] `SearchBar.tsx` (suggestions dropdown, glow effects)
+  - [x] `CategoryFilter.tsx` (pill scrolling, indicator line)
+  - [x] `ProductCard.tsx` (300ms hover lift, fav toggle, custom badge styling)
+  - [x] `CustomizeModal.tsx` (addons check list, notes, bottom sheet styling for mobile)
+- [x] Implement Cart & Checkout components:
+  - [x] `CartSidebar.tsx` (swipe-responsive drawer, empty states)
+  - [x] `CheckoutModal.tsx` (details form, custom payment, confetti success screen)
+- [x] Implement Empty States & Error Fallbacks:
+  - [x] `EmptyState.tsx` (No search results, empty favorites, empty cart, checkout success)
+  - [x] `ErrorBoundary.tsx` & image fail fallbacks
+  - [x] Network offline banner
+- [x] Assemble app in `src/app/page.tsx`
+- [x] Build and verify on Desktop Chrome, Firefox, Edge, Mobile Chrome, Safari
