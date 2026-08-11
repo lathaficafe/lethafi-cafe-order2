@@ -35,23 +35,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   const handleAddClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!acceptingOrders) {
-      if (isCustomizable) {
-        onCustomizeClick(product);
-      }
-      return;
-    }
+    if (!acceptingOrders) return;
+
     if (product.availability === false) return;
-    if (isCustomizable) {
-      onCustomizeClick(product);
-    } else {
-      // Direct quick-add to cart with no default addons
-      addToCart(product, 1, [
-        { id: "addon-mayo", name: "Mayo Dip", price: 10, selected: false },
-        { id: "addon-egg", name: "Egg", price: 10, selected: false },
-        { id: "addon-cheese", name: "Cheese", price: 15, selected: false },
-      ]);
-    }
+
+    addToCart(product, 1, []);
   };
 
   return (
@@ -95,9 +83,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           >
             <motion.div whileTap={{ scale: 1.3 }} transition={{ type: "spring", stiffness: 400, damping: 10 }}>
               <Heart
-                className={`w-3.5 h-3.5 transition-colors ${
-                  favorited ? "text-red-500 fill-red-500 drop-shadow-[0_0_4px_rgba(239,68,68,0.5)]" : "text-gray-300"
-                }`}
+                className={`w-3.5 h-3.5 transition-colors ${favorited ? "text-red-500 fill-red-500 drop-shadow-[0_0_4px_rgba(239,68,68,0.5)]" : "text-gray-300"
+                  }`}
               />
             </motion.div>
           </button>
@@ -107,9 +94,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {/* Veg/Non-veg small badge */}
             <div className="flex items-center space-x-1 bg-[#181818]/90 backdrop-blur-sm px-1.5 py-0.5 rounded-full border border-white/5">
               <span
-                className={`w-2.5 h-2.5 flex items-center justify-center border ${
-                  product.veg ? "border-green-500" : "border-red-500"
-                } p-0.5 rounded-[2px]`}
+                className={`w-2.5 h-2.5 flex items-center justify-center border ${product.veg ? "border-green-500" : "border-red-500"
+                  } p-0.5 rounded-[2px]`}
               >
                 <span className={`w-1 h-1 rounded-full ${product.veg ? "bg-green-500" : "bg-red-500"}`} />
               </span>
@@ -166,13 +152,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               </button>
             )}
           </div>
-          
-          {/* Subtle customizable helper note */}
-          {isCustomizable && (
-            <span className="text-[8px] font-bold text-gray-500 text-right mt-1 tracking-wider uppercase">
-              Customizable
-            </span>
-          )}
+
+
         </div>
       </motion.div>
     </GlowEffect>
